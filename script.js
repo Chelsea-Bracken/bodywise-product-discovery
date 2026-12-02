@@ -1,224 +1,132 @@
-
 const products = {
   underarm: {
     name: "4% AHA BHA Underarm Roll-On",
-    category: "UNDERARM CARE",
-    description: "A targeted roll-on positioned for underarm odour and appearance concerns.",
+    type: "UNDERARM CARE",
+    focus: "Underarm odour and pigmentation concerns",
     format: "Roll-on",
-    focus: "Underarm odour & appearance",
-    themes: "Convenient application; mixed feedback on fragrance and pigmentation results.",
-    guidance: [
-      "Check the ingredient list and directions for use.",
-      "Review fragrance details and consider your own skin preferences.",
-      "Do not assume pigmentation or odour outcomes are guaranteed."
-    ]
+    detail: "A targeted underarm-care roll-on. The review material includes multiple fragrance variants and mixed experiences with odour control, fragrance and pigmentation results.",
+    considerations: ["Check the exact fragrance variant", "Review the full ingredient list and directions", "Results and comfort can vary by individual"],
+    review: "Review themes included convenient application and odour-control benefits, alongside comments about fragrance strength, duration and limited pigmentation improvement."
   },
   body: {
     name: "Bodywash + 5% Lactic Acid Lotion",
-    category: "BODY SKINCARE",
-    description: "A body-care combination intended for cleansing, skin texture and hydration routines.",
+    type: "BODY CARE",
+    focus: "Body skin texture, roughness and hydration concerns",
     format: "Bodywash + lotion",
-    focus: "Texture, bumps & hydration",
-    themes: "Some users describe softer-feeling skin; feedback also mentions texture, absorption and stickiness.",
-    guidance: [
-      "Check how the bodywash and lotion are intended to be used.",
-      "Consider whether you prefer lightweight or richer textures.",
-      "Look for clear usage directions and realistic expectations."
-    ]
+    detail: "A body-care combination positioned around cleansing, skin texture and hydration. Check the current listing to confirm whether you are purchasing the bodywash, lotion or bundle.",
+    considerations: ["Check whether the listing includes one or both products", "Review texture and fragrance details", "Follow the product label and usage directions"],
+    review: "Review themes included smoother-feeling skin and hydration, alongside concerns about sticky texture, absorption, pilling and inconsistent visible results."
   },
   hair: {
     name: "Hair Growth Serum Roll-On",
-    category: "HAIR & SCALP CARE",
-    description: "A targeted scalp roll-on featuring 3% Rosemary, 3% Redensyl and 2% Aminexil.",
-    format: "Scalp roll-on",
-    focus: "Hair fall & growth concerns",
-    themes: "Convenient applicator and lightweight feel; feedback also raises questions about results, irritation and value.",
-    guidance: [
-      "Check the full ingredient list and application instructions.",
-      "Look for realistic information about the expected usage period.",
-      "If your scalp is irritated or sensitive, seek professional guidance before use."
-    ]
+    type: "HAIR & SCALP CARE",
+    focus: "Hair fall and hair-growth concerns",
+    format: "Targeted scalp roll-on",
+    detail: "A hair-care serum roll-on listing 3% Rosemary, 3% Redensyl and 2% Aminexil. Product outcomes and scalp tolerance can vary; review the current product label before use.",
+    considerations: ["Check the full ingredient list and directions", "Consider scalp comfort and suitability", "Do not treat review timelines as a guaranteed result"],
+    review: "Review themes included convenient targeted application and a lightweight feel, alongside uncertainty about results, scalp discomfort reports and quantity/value concerns."
   }
 };
 
-const state = {
-  step: 1,
-  concern: "",
-  info: "results"
-};
-
-const steps = document.querySelectorAll(".step");
+let currentStep = 1;
+let selectedConcern = "";
+let selectedInfo = "results";
+const steps = [...document.querySelectorAll(".step")];
 const progressFill = document.getElementById("progress-fill");
 const progressLabel = document.getElementById("progress-label");
 const backBtn = document.getElementById("back-btn");
 const nextBtn = document.getElementById("next-btn");
-const finder = document.querySelector(".finder-shell");
-const resultPanel = document.getElementById("result");
 
-function updateStep() {
-  steps.forEach(step => {
-    step.classList.toggle("active", Number(step.dataset.step) === state.step);
-  });
-
-  progressFill.style.width = `${state.step * 33.33}%`;
-  progressLabel.textContent = `STEP ${state.step} OF 3`;
-  backBtn.disabled = state.step === 1;
-  nextBtn.innerHTML = state.step === 3
-    ? 'Show my result <span>→</span>'
-    : 'Continue <span>→</span>';
+function showStep(n) {
+  currentStep = n;
+  steps.forEach(s => s.classList.toggle("active", Number(s.dataset.step) === n));
+  progressFill.style.width = `${n/3*100}%`;
+  progressLabel.textContent = `STEP ${n} OF 3`;
+  backBtn.disabled = n === 1;
+  nextBtn.textContent = n === 3 ? "See my suggestion →" : "Continue →";
 }
-
-document.querySelectorAll("[data-concern]").forEach(button => {
-  button.addEventListener("click", () => {
-    state.concern = button.dataset.concern;
-    document.querySelectorAll("[data-concern]").forEach(item => {
-      item.classList.toggle("selected", item === button);
-    });
+document.querySelectorAll("[data-concern]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedConcern = btn.dataset.concern;
+    document.querySelectorAll("[data-concern]").forEach(b => b.classList.toggle("selected", b === btn));
   });
 });
-
-document.querySelectorAll("[data-info]").forEach(button => {
-  button.addEventListener("click", () => {
-    state.info = button.dataset.info;
-    document.querySelectorAll("[data-info]").forEach(item => {
-      item.classList.toggle("selected", item === button);
-    });
+document.querySelectorAll("[data-info]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedInfo = btn.dataset.info;
+    document.querySelectorAll("[data-info]").forEach(b => b.classList.toggle("selected", b === btn));
   });
 });
-
-backBtn.addEventListener("click", () => {
-  if (state.step > 1) {
-    state.step--;
-    updateStep();
-  }
-});
-
+backBtn.addEventListener("click", () => { if(currentStep > 1) showStep(currentStep - 1); });
 nextBtn.addEventListener("click", () => {
-  if (state.step === 1 && !state.concern) {
-    alert("Please select a concern before continuing.");
+  if(currentStep === 1 && !selectedConcern) {
+    alert("Please choose the concern you want to focus on.");
     return;
   }
-
-  if (state.step < 3) {
-    state.step++;
-    updateStep();
-  } else {
-    showResult();
-  }
+  if(currentStep < 3) showStep(currentStep + 1);
+  else showResult();
 });
-
 function showResult() {
-  const product = products[state.concern];
-  const scent = document.getElementById("scent").selectedOptions[0].text;
-  const feel = document.getElementById("feel").selectedOptions[0].text;
-  const sensitivity = document.getElementById("sensitivity").selectedOptions[0].text;
-
-  const infoLabels = {
-    results: "Realistic results and usage timelines",
-    ingredients: "Ingredients and product details",
-    experience: "Texture, fragrance and application",
-    value: "Price and quantity considerations"
+  const product = products[selectedConcern];
+  const scent = document.getElementById("scent").value;
+  const feel = document.getElementById("feel").value;
+  const sensitivity = document.getElementById("sensitivity").value;
+  const preferenceNotes = [];
+  if(scent === "low") preferenceNotes.push("You prefer little or no fragrance: verify the exact variant and its ingredient/fragrance information.");
+  if(scent === "pleasant") preferenceNotes.push("You prefer fragrance: check the selected variant, as fragrance options and experiences can differ.");
+  if(feel === "light" || feel === "nonsticky") preferenceNotes.push("Texture matters to you: review the current product description and customer feedback for the exact product.");
+  if(feel === "easy") preferenceNotes.push("You prioritise targeted application: check the applicator and directions on the product listing.");
+  if(sensitivity !== "none") preferenceNotes.push("You flagged a sensitivity consideration: this tool cannot determine suitability. Check ingredients and precautions and consult a qualified professional if needed.");
+  const infoMap = {
+    results: "You asked for realistic results. Review the product's stated claims and directions; customer experiences vary and no timeline or outcome is guaranteed.",
+    ingredients: "You asked for product details. Check the current product page and packaging for the complete ingredient list, variant and directions.",
+    experience: "You asked about usage experience. Compare fragrance, texture, format and application details for the exact variant.",
+    value: "You asked about value. Compare current price, quantity, pack size and how the product is intended to be used."
   };
-
-  document.getElementById("result-title").textContent =
-    "A product to explore";
-
+  document.getElementById("result-title").textContent = "A relevant place to start";
   document.getElementById("result-card").innerHTML = `
-    <span class="product-category">${product.category}</span>
+    <span class="product-type">${product.type}</span>
     <h4>${product.name}</h4>
-    <p>${product.description}</p>
-    <p><strong>Your selected preferences</strong></p>
-    <ul>
-      <li>Fragrance: ${scent}</li>
-      <li>Product feel: ${feel}</li>
-      <li>Sensitivity consideration: ${sensitivity}</li>
-      <li>Information priority: ${infoLabels[state.info]}</li>
-    </ul>
-    <p><strong>What to consider:</strong></p>
-    <ul>${product.guidance.map(item => `<li>${item}</li>`).join("")}</ul>
-    <p><strong>Customer feedback themes:</strong> ${product.themes}</p>
+    <p><strong>Why this appeared:</strong> It aligns with the concern you selected: ${product.focus.toLowerCase()}.</p>
+    <p>${product.detail}</p>
+    <div class="result-meta"><span class="pill">${product.format}</span><span class="pill">Concern-led discovery</span><span class="pill">Check current product details</span></div>
+    <p><strong>Before you decide</strong></p>
+    <ul>${product.considerations.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <p><strong>What review themes suggest:</strong> ${product.review}</p>
+    ${preferenceNotes.length ? `<p><strong>Your preference checklist</strong></p><ul>${preferenceNotes.map(x=>`<li>${x}</li>`).join("")}</ul>` : ""}
+    <p><strong>Information you asked for:</strong> ${infoMap[selectedInfo]}</p>
   `;
-
-  finder.hidden = true;
-  resultPanel.hidden = false;
-  resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector(".finder-shell").hidden = true;
+  document.getElementById("result").hidden = false;
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 document.getElementById("restart-btn").addEventListener("click", () => {
-  state.step = 1;
-  state.concern = "";
-  state.info = "results";
-
-  document.querySelectorAll(".choice").forEach(item => {
-    item.classList.remove("selected");
-  });
-
+  selectedConcern = "";
+  selectedInfo = "results";
+  document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
   document.querySelector('[data-info="results"]').classList.add("selected");
-
-  document.getElementById("scent").selectedIndex = 0;
-  document.getElementById("feel").selectedIndex = 0;
-  document.getElementById("sensitivity").selectedIndex = 0;
-
-  resultPanel.hidden = true;
-  finder.hidden = false;
-  updateStep();
-  finder.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById("scent").value = "any";
+  document.getElementById("feel").value = "any";
+  document.getElementById("sensitivity").value = "none";
+  document.getElementById("result").hidden = true;
+  document.querySelector(".finder-shell").hidden = false;
+  showStep(1);
+  document.getElementById("discover").scrollIntoView({behavior:"smooth"});
 });
 
-const productCards = [
-  { key: "underarm", visual: "", bottle: "", tags: ["4% AHA + BHA", "Roll-on"] },
-  { key: "body", visual: "tone-two", bottle: "tall", tags: ["5% Lactic Acid", "Body routine"] },
-  { key: "hair", visual: "tone-three", bottle: "round", tags: ["3% Rosemary", "Scalp roll-on"] }
+const productList = [
+  {key:"underarm",num:"01",name:products.underarm.name,type:"UNDERARM CARE",desc:"For customers exploring underarm odour and pigmentation concerns.",className:""},
+  {key:"body",num:"02",name:products.body.name,type:"BODY CARE",desc:"For customers exploring body texture, roughness and hydration concerns.",className:""},
+  {key:"hair",num:"03",name:products.hair.name,type:"HAIR & SCALP CARE",desc:"For customers exploring hair fall and hair-growth concerns.",className:""}
 ];
-
-document.getElementById("product-grid").innerHTML =
-  productCards.map(item => {
-    const product = products[item.key];
-    return `
-      <article class="product-card">
-        <div class="product-visual ${item.visual}">
-          <div class="bottle ${item.bottle}"></div>
-        </div>
-        <div class="product-content">
-          <span class="product-category">${product.category}</span>
-          <h3>${product.name}</h3>
-          <p>${product.description}</p>
-          <div class="product-meta">
-            ${item.tags.map(tag => `<span>${tag}</span>`).join("")}
-          </div>
-          <button type="button" data-product="${item.key}">
-            Explore product <span>→</span>
-          </button>
-        </div>
-      </article>
-    `;
-  }).join("");
-
-document.getElementById("compare-body").innerHTML =
-  Object.entries(products).map(([key, product]) => `
-    <tr>
-      <td>${product.name}</td>
-      <td>${product.focus}</td>
-      <td>${product.format}</td>
-      <td>${product.themes}</td>
-    </tr>
-  `).join("");
-
-document.getElementById("product-grid").addEventListener("click", event => {
-  const button = event.target.closest("[data-product]");
-  if (!button) return;
-
-  state.concern = button.dataset.product;
-  state.step = 3;
-
-  document.querySelectorAll("[data-concern]").forEach(item => {
-    item.classList.toggle("selected", item.dataset.concern === state.concern);
-  });
-
-  finder.hidden = false;
-  resultPanel.hidden = true;
-  updateStep();
-  finder.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-updateStep();
+document.getElementById("product-grid").innerHTML = productList.map(p=>`
+  <article class="product-card">
+    <div class="product-visual"><span class="product-number">${p.num}</span><div class="bottle"></div></div>
+    <span class="product-type">${p.type}</span>
+    <h3>${p.name}</h3><p>${p.desc}</p>
+    <a class="card-link" href="#discover" onclick="document.querySelector('[data-concern=${p.key}]').click()">Explore this product →</a>
+  </article>`).join("");
+document.getElementById("compare-body").innerHTML = productList.map(p=>`
+  <tr><td><strong>${p.name}</strong></td><td>${products[p.key].focus}</td><td>${products[p.key].format}</td><td>${products[p.key].review}</td></tr>
+`).join("");
+showStep(1);

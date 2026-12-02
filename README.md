@@ -1,37 +1,25 @@
-
 # Be Bodywise Product Discovery Assistant
 
-An independent consumer-facing product discovery concept created for the Mosaic Wellness Fellowship Builder Challenge.
+A responsive, browser-based product discovery concept for the Mosaic Wellness Fellowship Builder Challenge.
 
-## Project overview
+## Run locally
+1. Download and unzip the project.
+2. Open `index.html` in Chrome, Edge, Firefox or Safari.
 
-The application helps consumers explore Be Bodywise products based on their personal-care concerns and product preferences.
+## Publish with GitHub Pages
+1. Sign in to GitHub and create a new **public** repository, for example `bodywise-product-discovery`.
+2. Choose **Add file → Upload files**.
+3. Upload `index.html`, `style.css` and `script.js` (not the containing folder).
+4. Commit the files to the `main` branch.
+5. Open the repository's **Settings → Pages**.
+6. Under **Build and deployment**, choose **Deploy from a branch**.
+7. Select branch `main`, folder `/ (root)`, then click **Save**.
+8. Wait for GitHub Pages to publish. Refresh Settings → Pages and open the displayed website URL.
+9. Test the link in an incognito/private browser window.
 
-## Features
-
-- Guided product discovery questionnaire
-- Concern-based product suggestions
-- Fragrance, texture and sensitivity preference inputs
-- Product comparison section
-- Customer feedback themes
-- Responsive desktop and mobile layout
-
-## Products covered
-
-1. Be Bodywise 4% AHA BHA Underarm Roll-On
-2. Be Bodywise Bodywash + 5% Lactic Acid Lotion
-3. Be Bodywise Hair Growth Serum Roll-On
-
-## Technology
-
-- HTML5
-- CSS3
-- JavaScript
-
-## How to run
-
-Open `index.html` in a web browser.
-
-## Disclaimer
-
-This is an independent product discovery concept and is not an official Be Bodywise or Mosaic Wellness website. Suggestions are informational and are not medical recommendations.
+## Important
+- This is an independent concept, not an official Be Bodywise website.
+- The app uses only the three products and review themes included in the project research.
+- It does not diagnose conditions, assess medical suitability or guarantee results.
+- Verify current product details, ingredients, variants, directions and precautions on the seller's product page before purchase.
+- No customer names, phone numbers or other personal information are included.
