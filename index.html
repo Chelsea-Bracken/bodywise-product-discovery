@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A guided Be Bodywise product discovery experience." />
+  <title>Bodywise | Find Your Fit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Bodywise home"><span class="brand-mark">b.</span><span>bodywise <small>PRODUCT DISCOVERY</small></span></a>
+    <nav><a href="#discover">Find my product</a><a href="#products">Explore products</a><a href="#about">How it works</a></nav>
+    <a class="top-cta" href="#discover">Get started <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> A MORE INFORMED WAY TO CHOOSE</p>
+        <h1>Personal care<br><em>that fits you.</em></h1>
+        <p class="hero-lede">Not sure where to start? Tell us what matters to you. We'll help you explore the Be Bodywise products that align with your concern and preferences.</p>
+        <a class="primary-btn" href="#discover">Find my product <span>→</span></a>
+        <div class="hero-note"><span class="note-icon">✳</span> A guided discovery experience, not a medical assessment.</div>
+      </div>
+      <div class="hero-art" aria-label="Abstract botanical illustration">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="art-card">
+          <div class="art-sun"></div>
+          <div class="leaf leaf-a"></div><div class="leaf leaf-b"></div><div class="leaf leaf-c"></div>
+          <div class="art-caption"><span>YOUR ROUTINE,</span><strong>your way.</strong></div>
+          <div class="art-stamp">CARE<br>WITH<br>CLARITY</div>
+        </div>
+        <div class="floating-tag tag-top">01 / DISCOVER</div>
+        <div class="floating-tag tag-bottom">LESS GUESSWORK. MORE CLARITY.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>01</strong><span>Start with<br>your concern</span></div>
+      <div><strong>02</strong><span>Set your<br>preferences</span></div>
+      <div><strong>03</strong><span>Explore a<br>relevant option</span></div>
+      <div class="trust-message">Thoughtful choices begin<br>with the right information.</div>
+    </section>
+
+    <section class="discovery section-wrap" id="discover">
+      <div class="section-heading">
+        <p class="eyebrow">THE PRODUCT FINDER</p>
+        <h2>Let's find your<br><em>starting point.</em></h2>
+        <p>Answer three quick questions. You can change your answers at any time.</p>
+      </div>
+      <div class="finder-shell">
+        <div class="finder-progress"><span id="progress-label">STEP 1 OF 3</span><div class="progress-track"><div id="progress-fill"></div></div></div>
+        <div class="step active" data-step="1">
+          <p class="step-kicker">FIRST, THE BASICS</p>
+          <h3>What would you like to focus on?</h3>
+          <p class="step-sub">Choose the concern closest to what you're looking for.</p>
+          <div class="choice-grid">
+            <button class="choice" data-concern="underarm"><span class="choice-icon">✧</span><strong>Underarm care</strong><small>Odour &amp; underarm appearance</small><span class="radio-dot"></span></button>
+            <button class="choice" data-concern="body"><span class="choice-icon">◌</span><strong>Body skin texture</strong><small>Roughness, bumps &amp; hydration</small><span class="radio-dot"></span></button>
+            <button class="choice" data-concern="hair"><span class="choice-icon">〰</span><strong>Hair &amp; scalp care</strong><small>Hair fall &amp; hair-growth concerns</small><span class="radio-dot"></span></button>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <p class="step-kicker">YOUR PREFERENCES</p>
+          <h3>What matters most to you?</h3>
+          <p class="step-sub">These preferences help you evaluate the product experience. They do not establish skin or scalp suitability.</p>
+          <div class="question-block">
+            <label for="scent">Fragrance preference</label>
+            <select id="scent">
+              <option value="any">I'm open to options</option>
+              <option value="low">I prefer little or no fragrance</option>
+              <option value="pleasant">I prefer a pleasant fragrance</option>
+            </select>
+          </div>
+          <div class="question-block">
+            <label for="feel">Product feel</label>
+            <select id="feel">
+              <option value="any">No strong preference</option>
+              <option value="light">I prefer a lightweight, quick-absorbing feel</option>
+              <option value="nonsticky">I want to avoid sticky or residue-heavy textures</option>
+              <option value="easy">I prioritise easy, targeted application</option>
+            </select>
+          </div>
+          <div class="question-block">
+            <label for="sensitivity">Any sensitivity considerations?</label>
+            <select id="sensitivity">
+              <option value="none">No specific concern to flag</option>
+              <option value="skin">I have sensitive skin</option>
+              <option value="scalp">I have a sensitive or easily irritated scalp</option>
+              <option value="unsure">I'm not sure what will suit me</option>
+            </select>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <p class="step-kicker">ONE LAST THING</p>
+          <h3>What would help you decide?</h3>
+          <p class="step-sub">Choose the information you most want to see before buying.</p>
+          <div class="choice-grid two">
+            <button class="choice info-choice selected" data-info="results"><span class="choice-icon">◎</span><strong>Realistic results</strong><small>What to expect and when</small><span class="radio-dot"></span></button>
+            <button class="choice info-choice" data-info="ingredients"><span class="choice-icon">✳</span><strong>Product details</strong><small>Ingredients and product format</small><span class="radio-dot"></span></button>
+            <button class="choice info-choice" data-info="experience"><span class="choice-icon">◒</span><strong>Usage experience</strong><small>Texture, fragrance and application</small><span class="radio-dot"></span></button>
+            <button class="choice info-choice" data-info="value"><span class="choice-icon">◇</span><strong>Value for money</strong><small>Quantity and price considerations</small><span class="radio-dot"></span></button>
+          </div>
+        </div>
+        <div class="finder-controls">
+          <button id="back-btn" class="text-btn" disabled>← Back</button>
+          <button id="next-btn" class="primary-btn">Continue <span>→</span></button>
+        </div>
+      </div>
+      <div id="result" class="result-panel" hidden>
+        <div class="result-top"><div><p class="eyebrow">YOUR DISCOVERY RESULT</p><h3 id="result-title">A place to start</h3></div><span class="match-label">BASED ON YOUR SELECTIONS</span></div>
+        <div id="result-card" class="result-card"></div>
+        <div class="result-actions"><button id="restart-btn" class="secondary-btn">Start again</button><a href="#products" class="primary-btn">Compare all products <span>→</span></a></div>
+        <p class="result-disclaimer">This is a product-discovery suggestion based on the concern you selected, not a personalised medical recommendation. Review the full product label, ingredients, directions and precautions before purchasing. If you have a skin or scalp condition or experience irritation, seek advice from a qualified professional.</p>
+      </div>
+    </section>
+
+    <section class="products section-wrap" id="products">
+      <div class="section-heading row-heading">
+        <div><p class="eyebrow">EXPLORE THE RANGE</p><h2>Three products.<br><em>Clearer comparisons.</em></h2></div>
+        <p>See what each product is intended to address and what to check before choosing.</p>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+      <div class="compare-box">
+        <div><p class="eyebrow">SIDE-BY-SIDE</p><h3>Compare before<br>you commit.</h3><p>Product details can vary by variant and listing. Always verify current information on the seller's product page.</p></div>
+        <div class="compare-table-wrap"><table><thead><tr><th>Product</th><th>Primary focus</th><th>Format</th><th>Review themes to consider</th></tr></thead><tbody id="compare-body"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="how section-wrap" id="about">
+      <div class="how-intro"><p class="eyebrow">WHY THIS EXISTS</p><h2>Less uncertainty<br><em>along the journey.</em></h2></div>
+      <div class="how-steps">
+        <div><span>01</span><h3>Understand your concern</h3><p>Start with what you want a product to help address instead of browsing without a clear direction.</p></div>
+        <div><span>02</span><h3>Make preferences visible</h3><p>Consider fragrance, texture, format and the information you need to make a confident choice.</p></div>
+        <div><span>03</span><h3>Choose with context</h3><p>Compare product information and review themes, then verify the latest label and product details before buying.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#"><span class="brand-mark">b.</span><span>bodywise <small>PRODUCT DISCOVERY</small></span></a>
+    <p>Designed as an independent product-discovery concept for the Mosaic Wellness Builder Challenge.</p>
+    <span class="footer-bottom">Informational concept · Not an official Be Bodywise website</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
